@@ -91,3 +91,9 @@ Edit and save the header block to regenerate its HTML. The settings card in the 
 Replace the HTML of the existing **ESC_GLOBAL_Footer** Content Builder asset with `ESC_GLOBAL_Footer.html`. Keep the current Customer Key and the master template’s `ContentBlockByKey("ESC_GLOBAL_Footer")` reference. The updated settings block passes its choice as `@FooterStyle`. Emails without that setting use Standard.
 
 Set **Footer style** on each email and check it with a subscriber selected in **Preview and Test**. **Footer logo** still controls the brand mark. For Industry, selecting the **ESC Industry Team** campaign label is a separate choice. For Transactional, configure the appropriate Transactional Send Classification in SFMC. The footer dropdown changes the rendered HTML; send classification controls which subscribers can receive the email.
+
+## Update the footer social links
+
+In **BrandSettings**, edit `FacebookURL`, `XURL`, `LinkedInURL`, `InstagramURL` or `YouTubeURL` on the relevant brand row. The master setup uses each populated value on the selected brand and looks up missing values on the `ESC` row. Update the `ESC` row for shared links. Replace the HTML of the existing `ESC_SNIP_Master_Setup` content asset with the updated AMPscript before expecting non-ESC rows to inherit those links. The Customer Key stays the same.
+
+For the 29 November 2026 export, update `XURL` on the `ESC` row from `https://twitter.com/escabordo` to `https://x.com/escardio`. If `BrandKey` is the Data Extension primary key, import with **Update Only** and **Map by Header Row**. After updating the row and setup asset, test an ESC email and one with association-specific social links in **Preview and Test**.

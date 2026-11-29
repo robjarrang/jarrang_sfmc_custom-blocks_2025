@@ -50,12 +50,34 @@ SET @XURL = Field(@BrandRow, "XURL")
 SET @LinkedInURL = Field(@BrandRow, "LinkedInURL")
 SET @InstagramURL = Field(@BrandRow, "InstagramURL")
 SET @YouTubeURL = Field(@BrandRow, "YouTubeURL")
-/* Default blank social URLs to ESC */
-SET @DefaultFacebookURL = "https://www.facebook.com/EuropeanSocietyofCardiology"
+/* Keep brand-specific links. Fill missing links from the ESC row. */
+IF @BrandKey != "ESC" AND (EMPTY(@FacebookURL) OR EMPTY(@XURL) OR EMPTY(@LinkedInURL) OR EMPTY(@InstagramURL) OR EMPTY(@YouTubeURL)) THEN
+  SET @ESCSocialRows = LookupRows("BrandSettings", "BrandKey", "ESC")
+  IF RowCount(@ESCSocialRows) > 0 THEN
+    SET @ESCSocialRow = Row(@ESCSocialRows, 1)
+    IF EMPTY(@FacebookURL) THEN
+      SET @FacebookURL = Field(@ESCSocialRow, "FacebookURL")
+    ENDIF
+    IF EMPTY(@XURL) THEN
+      SET @XURL = Field(@ESCSocialRow, "XURL")
+    ENDIF
+    IF EMPTY(@LinkedInURL) THEN
+      SET @LinkedInURL = Field(@ESCSocialRow, "LinkedInURL")
+    ENDIF
+    IF EMPTY(@InstagramURL) THEN
+      SET @InstagramURL = Field(@ESCSocialRow, "InstagramURL")
+    ENDIF
+    IF EMPTY(@YouTubeURL) THEN
+      SET @YouTubeURL = Field(@ESCSocialRow, "YouTubeURL")
+    ENDIF
+  ENDIF
+ENDIF
+/* Use the published ESC profiles if a link remains blank. */
+SET @DefaultFacebookURL = "https://www.facebook.com/europeansocietyofcardiology"
 SET @DefaultXURL = "https://x.com/escardio"
-SET @DefaultLinkedInURL = "https://www.linkedin.com/company/european-society-of-cardiology"
-SET @DefaultInstagramURL = "https://www.instagram.com/escardio"
-SET @DefaultYouTubeURL = "https://www.youtube.com/escardio"
+SET @DefaultLinkedInURL = "https://www.linkedin.com/company/european-society-of-cardiology/"
+SET @DefaultInstagramURL = "https://www.instagram.com/europeansocietyofcardiology/"
+SET @DefaultYouTubeURL = "https://www.youtube.com/@EuropeanSocietyofCardiology"
 IF EMPTY(@FacebookURL) THEN
   SET @FacebookURL = @DefaultFacebookURL
 ENDIF
