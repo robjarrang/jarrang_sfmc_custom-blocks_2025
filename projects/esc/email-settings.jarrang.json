@@ -17,8 +17,8 @@
       "name": "Email settings",
       "slug": "email-settings",
       "release": "1.0.0",
-      "source": "%%[\nSET @BrandKey = \"{{ BrandKey }}\"\nSET @FooterLogoMode = \"{{ FooterLogoMode }}\"\nSET @CampaignLabel = \"{{ CampaignLabel }}\"\n]%%",
-      "draftSource": "%%[\nSET @BrandKey = \"{{ BrandKey }}\"\nSET @FooterLogoMode = \"{{ FooterLogoMode }}\"\nSET @CampaignLabel = \"{{ CampaignLabel }}\"\n]%%",
+      "source": "%%[\nSET @BrandKey = \"{{ BrandKey }}\"\nSET @FooterLogoMode = \"{{ FooterLogoMode }}\"\nSET @CampaignLabel = \"{{ CampaignLabel }}\"\nSET @FooterStyle = \"{{ FooterStyle }}\"\n]%%",
+      "draftSource": "%%[\nSET @BrandKey = \"{{ BrandKey }}\"\nSET @FooterLogoMode = \"{{ FooterLogoMode }}\"\nSET @CampaignLabel = \"{{ CampaignLabel }}\"\nSET @FooterStyle = \"{{ FooterStyle }}\"\n]%%",
       "templateMode": true,
       "settingsOnly": true,
       "contextCss": "",
@@ -188,6 +188,31 @@
             {
               "label": "ESC",
               "value": "ESC"
+            }
+          ]
+        },
+        {
+          "id": "footer-style",
+          "key": "FooterStyle",
+          "label": "Footer style",
+          "type": "select",
+          "binding": "template",
+          "enabled": true,
+          "required": false,
+          "targets": [],
+          "defaultValue": "STANDARD",
+          "options": [
+            {
+              "label": "Standard",
+              "value": "STANDARD"
+            },
+            {
+              "label": "Industry",
+              "value": "INDUSTRY"
+            },
+            {
+              "label": "Transactional",
+              "value": "TRANSACTIONAL"
             }
           ]
         },
@@ -380,6 +405,31 @@
             ]
           },
           {
+            "id": "footer-style",
+            "key": "FooterStyle",
+            "label": "Footer style",
+            "type": "select",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "targets": [],
+            "defaultValue": "STANDARD",
+            "options": [
+              {
+                "label": "Standard",
+                "value": "STANDARD"
+              },
+              {
+                "label": "Industry",
+                "value": "INDUSTRY"
+              },
+              {
+                "label": "Transactional",
+                "value": "TRANSACTIONAL"
+              }
+            ]
+          },
+          {
             "id": "campaign-label",
             "key": "CampaignLabel",
             "label": "Campaign label",
@@ -409,7 +459,7 @@
         "name": "Email settings",
         "slug": "email-settings",
         "release": "1.0.0",
-        "source": "%%[\nSET @BrandKey = \"{{ BrandKey }}\"\nSET @FooterLogoMode = \"{{ FooterLogoMode }}\"\nSET @CampaignLabel = \"{{ CampaignLabel }}\"\n]%%",
+        "source": "%%[\nSET @BrandKey = \"{{ BrandKey }}\"\nSET @FooterLogoMode = \"{{ FooterLogoMode }}\"\nSET @CampaignLabel = \"{{ CampaignLabel }}\"\nSET @FooterStyle = \"{{ FooterStyle }}\"\n]%%",
         "templateMode": true,
         "settingsOnly": true,
         "contextCss": "",
@@ -569,6 +619,31 @@
               {
                 "label": "ESC",
                 "value": "ESC"
+              }
+            ]
+          },
+          {
+            "id": "footer-style",
+            "key": "FooterStyle",
+            "label": "Footer style",
+            "type": "select",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "targets": [],
+            "defaultValue": "STANDARD",
+            "options": [
+              {
+                "label": "Standard",
+                "value": "STANDARD"
+              },
+              {
+                "label": "Industry",
+                "value": "INDUSTRY"
+              },
+              {
+                "label": "Transactional",
+                "value": "TRANSACTIONAL"
               }
             ]
           },

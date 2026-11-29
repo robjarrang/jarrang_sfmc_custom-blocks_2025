@@ -14,7 +14,7 @@ test('settings output contains only the selected assignments; existing AMPscript
   assert.doesNotThrow(() => C.assertProject(project));
   assert.equal(
     C.render(original),
-    '%%[\nSET @BrandKey = "ESC"\nSET @FooterLogoMode = "BRAND"\nSET @CampaignLabel = "NONE"\n]%%',
+    '%%[\nSET @BrandKey = "ESC"\nSET @FooterLogoMode = "BRAND"\nSET @CampaignLabel = "NONE"\nSET @FooterStyle = "STANDARD"\n]%%',
   );
   assert.match(C.render(original, { 'footer-logo': 'ESC' }), /SET @FooterLogoMode = "ESC"/);
   assert.match(
@@ -48,6 +48,48 @@ test('settings validation rejects script injection, unconfigured choices and amb
     change(m);
     assert.throws(() => C.render(m));
   }
+});
+test('the standalone footer uses the style choice and defaults to the original subscriber branches', () => {
+  const footer = fs.readFileSync(
+    path.join(root, 'integrations/esc/email-settings/ESC_GLOBAL_Footer.html'),
+    'utf8',
+  );
+  const styles = original.fields.find((field) => field.id === 'footer-style');
+  assert.equal(styles.defaultValue, 'STANDARD');
+  assert.deepEqual(
+    styles.options.map((option) => option.value),
+    ['STANDARD', 'INDUSTRY', 'TRANSACTIONAL'],
+  );
+  for (const value of styles.options.map((option) => option.value)) {
+    const output = C.render(original, { 'footer-style': value, 'footer-logo': 'ESC' });
+    assert.ok(output.includes('SET @FooterStyle = "' + value + '"'));
+    assert.match(output, /SET @FooterLogoMode = "ESC"/);
+  }
+  assert.throws(() => C.render(original, { 'footer-style': 'OTHER' }), /configured dropdown/);
+  const branches = footer.match(
+    /%%\[ IF @FooterStyle == "INDUSTRY" THEN \]%%([\s\S]+?)%%\[ ELSEIF @FooterStyle == "TRANSACTIONAL" THEN \]%%([\s\S]+?)%%\[ ELSE \]%%([\s\S]+?)<!-- Copyright -->/,
+  );
+  assert.ok(branches);
+  const [, industry, transactional, standard] = branches;
+  assert.match(industry, /IF NOT EMPTY\(@SubscriberEmail\)/);
+  assert.match(industry, /You are signed in as %%=v\(@SubscriberEmail\)=%%\./);
+  assert.deepEqual(
+    [...industry.matchAll(/href="([^"]+)"/g)].map((link) => link[1]),
+    ['mailto:industry@escardio.org'],
+  );
+  assert.deepEqual(
+    [...transactional.matchAll(/href="([^"]+)"/g)].map((link) => link[1]),
+    [
+      '%%=RedirectTo(@ModifyEmailURL)=%%',
+      'https://www.escardio.org/privacy',
+      '%%=RedirectTo(@ContactURL)=%%',
+    ],
+  );
+  assert.match(footer, /@ShowSocials == "true" AND @FooterStyle != "TRANSACTIONAL"/);
+  assert.match(standard, /Substring\(@SubscriberKey, 1, 3\) == "003"/);
+  assert.match(standard, /RedirectTo\(@UnsubscribeAllURL\)/);
+  assert.match(standard, /RedirectTo\(@NewsletterUnsubscribeURL\)/);
+  assert.equal(footer.match(/class="esc-footer-logo"/g).length, 1);
 });
 test('editor summary uses readable labels, escapes markup and never enters email content', () => {
   const m = clone(original);
@@ -150,8 +192,11 @@ test('exported settings editor saves through the real SDK and restores all selec
       };
       pump();
       const controls = dom.document.querySelectorAll('select');
-      assert.equal(controls.length, 3);
-      assert.equal(controls[2].value, edit ? 'NONE' : 'INDUSTRY');
+      assert.equal(controls.length, 4);
+      const footerStyle = dom.document.getElementById('footer-style');
+      const campaignLabel = dom.document.getElementById('campaign-label');
+      assert.equal(footerStyle.value, edit ? 'STANDARD' : 'TRANSACTIONAL');
+      assert.equal(campaignLabel.value, edit ? 'NONE' : 'INDUSTRY');
       assert.equal(controls[0].value, edit ? 'ESC' : 'WG-CP');
       assert.equal(
         controls[0].querySelector('option[value="WG-CP"]').textContent,
@@ -162,8 +207,10 @@ test('exported settings editor saves through the real SDK and restores all selec
         controls[0].dispatchEvent(new dom.Event('change'));
         controls[1].value = 'ESC';
         controls[1].dispatchEvent(new dom.Event('change'));
-        controls[2].value = 'INDUSTRY';
-        controls[2].dispatchEvent(new dom.Event('change'));
+        campaignLabel.value = 'INDUSTRY';
+        campaignLabel.dispatchEvent(new dom.Event('change'));
+        footerStyle.value = 'TRANSACTIONAL';
+        footerStyle.dispatchEvent(new dom.Event('change'));
       } else assert.equal(controls[1].value, 'ESC');
       for (const [id, t] of [...timers])
         if (t.ms === 200) {
@@ -173,7 +220,7 @@ test('exported settings editor saves through the real SDK and restores all selec
         }
       assert.equal(
         content,
-        '%%[\nSET @BrandKey = "WG-CP"\nSET @FooterLogoMode = "ESC"\nSET @CampaignLabel = "INDUSTRY"\n]%%',
+        '%%[\nSET @BrandKey = "WG-CP"\nSET @FooterLogoMode = "ESC"\nSET @CampaignLabel = "INDUSTRY"\nSET @FooterStyle = "TRANSACTIONAL"\n]%%',
       );
       assert.match(summary, /Working group: Cardiovascular pharmacotherapy/);
       assert.equal(stored.studio.values.brand, 'WG-CP');
@@ -181,6 +228,8 @@ test('exported settings editor saves through the real SDK and restores all selec
       assert.match(summary, /Footer logo: <strong>ESC/);
       assert.equal(stored.studio.values['footer-logo'], 'ESC');
       assert.equal(stored.studio.values['campaign-label'], 'INDUSTRY');
+      assert.equal(stored.studio.values['footer-style'], 'TRANSACTIONAL');
+      assert.match(summary, /Footer style: <strong>Transactional/);
       assert.equal(
         dom.document.getElementById('status').textContent,
         edit ? 'Saved in Content Builder' : 'Ready to edit',
@@ -208,7 +257,7 @@ test('all 31 supported brand keys render exactly with either explicit footer cho
           brand +
           '"\nSET @FooterLogoMode = "' +
           footer +
-          '"\nSET @CampaignLabel = "NONE"\n]%%',
+          '"\nSET @CampaignLabel = "NONE"\nSET @FooterStyle = "STANDARD"\n]%%',
       );
     }
 });

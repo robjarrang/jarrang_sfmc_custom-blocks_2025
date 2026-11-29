@@ -1,6 +1,6 @@
 # ESC email settings
 
-One shared custom block for all ESC starter emails. Users choose **Brand**, **Footer logo** and an optional **Campaign label**.
+One shared custom block for all ESC starter emails. Users choose **Brand**, **Footer logo**, **Footer style** and an optional **Campaign label**.
 
 ## Install once
 
@@ -24,6 +24,9 @@ The example is the supplied populated email with revised settings/CSS ordering, 
 - **Brand** selects the row in the existing `BrandSettings` Data Extension. All 31 supported keys are included, preserving the spelling of `C-Gen`. Council and Working Group choices are labelled accordingly. No brand records or API credentials are embedded.
 - **Footer logo → Selected brand** uses the selected brand's footer logo and the existing URL/alternative-text defaults.
 - **Footer logo → ESC** uses the main ESC footer logo, ESC homepage and ESC alternative text. Footer colours still follow the selected brand.
+- **Footer style → Standard** keeps the original footer, including its subscriber-specific legal copy and links. This is the default.
+- **Footer style → Industry** uses the supplied industry-partner copy and the Industry team mailbox for email updates and unsubscribe requests.
+- **Footer style → Transactional** uses the supplied confirmation copy and three links for updating an email address, privacy and contacting ESC. The transactional variant keeps the footer logo and copyright.
 - **Campaign label → ESC Industry Team** adds a top-right pill to the Decorative Header or an eyebrow above the title in Congress Lead Editorial and Congress Lead Poster. **None** is the default.
 
 There is no automatic Data Extension synchronisation. To add confirmed brands, open **ESC / Email settings** in Studio, edit the **Brand** field, and add each display label and exact `BrandSettings.BrandKey` as a dropdown option. Values support letters, numbers, underscores and hyphens, up to 80 characters. Save the template and commit/push with Tower. Existing dropdown choices must be retained for saved emails. Both email suites use this same shared endpoint.
@@ -36,9 +39,10 @@ Changing a settings block does not execute AMPscript in the editing canvas or in
 - `docs/clients/esc/email-settings/`: generated editor and catalogue.
 - `ESC_SNIP_Master_Setup.ampscript`: updated setup source. Transport escaping in the supplied Markdown was removed; existing assignments, URLs and fallbacks were retained apart from the new footer-selection branch.
 - `ESC-Email-Example.html`: revised supplied email example. Its existing module content is unchanged.
+- `ESC_GLOBAL_Footer.html`: standalone SFMC footer with all three styles. Keep the Customer Key `ESC_GLOBAL_Footer`.
 - `Brand-Dependent-Styles.html`: exact relocated CSS group for integration.
 
-Existing emails without `@FooterLogoMode` retain their category-based footer rules. The master setup still handles legacy `@EmailType` header defaults. The separate `ESC_GLOBAL_Footer` source was not supplied, so any further category-dependent behaviour inside it has not been changed or certified.
+Existing emails without `@FooterLogoMode` retain their category-based footer rules. The master setup still handles legacy `@EmailType` header defaults. The Standard footer retains its existing subscriber-key branches and links.
 
 No live SFMC assets are changed by downloading this package. Complete the installation and live checks above before client rollout.
 
@@ -81,3 +85,9 @@ Edit and save existing custom blocks in SFMC to regenerate their HTML with the n
 For an existing starter template, remove the earlier label section immediately before the main content slot. It starts with `%%[ IF @CampaignLabel == "INDUSTRY" THEN ]%%`, contains a table with the text “ESC Industry Team”, and ends with its matching `%%[ ENDIF ]%%`. Keep the settings, header and main content slot declarations. If the draft uses a separate HTML block for the old label, remove that block too.
 
 Edit and save the header block to regenerate its HTML. The settings card in the **Default** canvas shows the chosen label. Check the masthead in **Preview and Test** with a subscriber selected.
+
+## Select a footer style in SFMC
+
+Replace the HTML of the existing **ESC_GLOBAL_Footer** Content Builder asset with `ESC_GLOBAL_Footer.html`. Keep the current Customer Key and the master template’s `ContentBlockByKey("ESC_GLOBAL_Footer")` reference. The updated settings block passes its choice as `@FooterStyle`. Emails without that setting use Standard.
+
+Set **Footer style** on each email and check it with a subscriber selected in **Preview and Test**. **Footer logo** still controls the brand mark. For Industry, selecting the **ESC Industry Team** campaign label is a separate choice. For Transactional, configure the appropriate Transactional Send Classification in SFMC. The footer dropdown changes the rendered HTML; send classification controls which subscribers can receive the email.
