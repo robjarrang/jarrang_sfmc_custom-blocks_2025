@@ -653,7 +653,17 @@ test('ESC Industry Team is conditional and sits by the Decorative Header logo', 
     const output = dom.document.createElement('div');
     const branch = /%%\[ IF @CampaignLabel == "INDUSTRY" THEN \]%%([\s\S]*?)%%\[ ENDIF \]%%/g;
     const html = C.render(module.exportedDefinition);
-    output.innerHTML = html.replace(branch, (_, markup) => markup);
+    // The semicolon before display isolates it from the raw AMPscript in Content Builder.
+    const canvasFallback =
+      "%%[ IF @CampaignLabel != 'INDUSTRY' THEN ]%%;display: none;%%[ ENDIF ]%%";
+    output.innerHTML = html;
+    const rawPills = [...output.querySelectorAll('.esc-industry-pill')];
+    assert.equal(rawPills.length, 2);
+    for (const pill of rawPills)
+      assert.equal(pill.closest('table').parentElement.style.display, 'none');
+
+    const withFallbackResolved = html.replaceAll(canvasFallback, '');
+    output.innerHTML = withFallbackResolved.replace(branch, (_, markup) => markup);
     const pills = [...output.querySelectorAll('.esc-industry-pill')];
     assert.equal(pills.length, 2);
     for (const pill of pills) {
@@ -663,9 +673,10 @@ test('ESC Industry Team is conditional and sits by the Decorative Header logo', 
       const placement = pill.closest('table').parentElement;
       assert.equal(placement.getAttribute('align'), 'right');
       assert.equal(placement.getAttribute('valign'), 'top');
+      assert.equal(placement.style.display, '');
       assert.ok(placement.previousElementSibling.querySelector('.header-light-logo'));
     }
-    output.innerHTML = html.replace(branch, '');
+    output.innerHTML = withFallbackResolved.replace(branch, '');
     assert.equal(output.querySelector('.esc-industry-pill'), null);
     assert.equal(output.querySelectorAll('h1').length, 2);
     assert.equal(output.querySelector('.header-copy td[height="20"]').style.lineHeight, '20px');
