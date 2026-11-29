@@ -14371,6 +14371,344 @@
       }
     },
     {
+      "id": "esc-newsletter-editorial-signature",
+      "name": "Editorial Signature",
+      "slug": "editorial-signature",
+      "release": "1.0.0",
+      "source": "<!-- START .esc-editorial-signature -->\n{% if signatory_name or signatory_role %}\n<table align=\"center\" bgcolor=\"#ffffff\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"content-outer esc-editorial-signature\" role=\"presentation\" style=\"background-color: #ffffff; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 620px;\" width=\"620\">\n  <tr>\n    <td class=\"side\" style=\"width: 20px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"20\">&nbsp;</td>\n    <td class=\"content-inner\" valign=\"top\" style=\"width: 580px;\" width=\"580\">\n      {% if top_spacing != '0' %}<div style=\"line-height:{{ top_spacing }}px;height:{{ top_spacing }}px;font-size:{{ top_spacing }}px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"sect\" role=\"presentation\" style=\"width: 100%; table-layout: fixed; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;\" width=\"100%\">\n        <tr>\n          {% if headshot %}\n          <td style=\"width: 80px;\" width=\"80\" valign=\"top\"><img alt=\"\" border=\"0\" src=\"{{ headshot }}\" style=\"border: 0; display: block; height: 80px !important; width: 80px !important; object-fit: cover;\" width=\"80\" height=\"80\"></td>\n          <td aria-hidden=\"true\" style=\"width: 16px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"16\">&nbsp;</td>\n          {% endif %}\n          <td align=\"left\" valign=\"top\" style=\"text-align: left;\">\n            {% if signatory_name %}\n            <p class=\"esc-signatory-name dark-invert\" style=\"color: #1a1a1a; font-family: 'mulish-variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; font-size: 16px; font-weight: 700; line-height: 24px; margin: 0; mso-line-height-rule: exactly; word-wrap: break-word; overflow-wrap: anywhere;\">{{ signatory_name }}</p>\n            {% if signatory_role %}<div style=\"line-height:4px;height:4px;font-size:4px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n            {% endif %}\n            {% if signatory_role %}\n            <p class=\"esc-signatory-role dark-body\" style=\"color: #333333; font-family: 'mulish-variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; font-size: 13px; line-height: 20px; margin: 0; mso-line-height-rule: exactly; word-wrap: break-word; overflow-wrap: anywhere;\">{{ signatory_role }}</p>\n            {% endif %}\n          </td>\n        </tr>\n      </table>\n      {% if bottom_spacing != '0' %}<div style=\"line-height:{{ bottom_spacing }}px;height:{{ bottom_spacing }}px;font-size:{{ bottom_spacing }}px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n    </td>\n    <td class=\"side\" style=\"width: 20px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"20\">&nbsp;</td>\n  </tr>\n</table>\n{% endif %}\n<!-- END .esc-editorial-signature -->",
+      "draftSource": "<!-- START .esc-editorial-signature -->\n{% if signatory_name or signatory_role %}\n<table align=\"center\" bgcolor=\"#ffffff\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"content-outer esc-editorial-signature\" role=\"presentation\" style=\"background-color: #ffffff; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 620px;\" width=\"620\">\n  <tr>\n    <td class=\"side\" style=\"width: 20px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"20\">&nbsp;</td>\n    <td class=\"content-inner\" valign=\"top\" style=\"width: 580px;\" width=\"580\">\n      {% if top_spacing != '0' %}<div style=\"line-height:{{ top_spacing }}px;height:{{ top_spacing }}px;font-size:{{ top_spacing }}px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"sect\" role=\"presentation\" style=\"width: 100%; table-layout: fixed; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;\" width=\"100%\">\n        <tr>\n          {% if headshot %}\n          <td style=\"width: 80px;\" width=\"80\" valign=\"top\"><img alt=\"\" border=\"0\" src=\"{{ headshot }}\" style=\"border: 0; display: block; height: 80px !important; width: 80px !important; object-fit: cover;\" width=\"80\" height=\"80\"></td>\n          <td aria-hidden=\"true\" style=\"width: 16px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"16\">&nbsp;</td>\n          {% endif %}\n          <td align=\"left\" valign=\"top\" style=\"text-align: left;\">\n            {% if signatory_name %}\n            <p class=\"esc-signatory-name dark-invert\" style=\"color: #1a1a1a; font-family: 'mulish-variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; font-size: 16px; font-weight: 700; line-height: 24px; margin: 0; mso-line-height-rule: exactly; word-wrap: break-word; overflow-wrap: anywhere;\">{{ signatory_name }}</p>\n            {% if signatory_role %}<div style=\"line-height:4px;height:4px;font-size:4px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n            {% endif %}\n            {% if signatory_role %}\n            <p class=\"esc-signatory-role dark-body\" style=\"color: #333333; font-family: 'mulish-variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; font-size: 13px; line-height: 20px; margin: 0; mso-line-height-rule: exactly; word-wrap: break-word; overflow-wrap: anywhere;\">{{ signatory_role }}</p>\n            {% endif %}\n          </td>\n        </tr>\n      </table>\n      {% if bottom_spacing != '0' %}<div style=\"line-height:{{ bottom_spacing }}px;height:{{ bottom_spacing }}px;font-size:{{ bottom_spacing }}px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n    </td>\n    <td class=\"side\" style=\"width: 20px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"20\">&nbsp;</td>\n  </tr>\n</table>\n{% endif %}\n<!-- END .esc-editorial-signature -->",
+      "templateMode": true,
+      "contextCss": "",
+      "width": 620,
+      "fields": [
+        {
+          "id": "signatory_name",
+          "key": "signatory_name",
+          "label": "Name",
+          "type": "text",
+          "binding": "template",
+          "enabled": true,
+          "required": false,
+          "help": "",
+          "maxLength": 0,
+          "targets": [],
+          "defaultValue": "Dr Alex Morgan",
+          "originalValue": "Dr Alex Morgan"
+        },
+        {
+          "id": "signatory_role",
+          "key": "signatory_role",
+          "label": "Role or affiliation",
+          "type": "text",
+          "binding": "template",
+          "enabled": true,
+          "required": false,
+          "help": "",
+          "maxLength": 0,
+          "targets": [],
+          "defaultValue": "ESC Council Chairperson",
+          "originalValue": "ESC Council Chairperson"
+        },
+        {
+          "id": "headshot",
+          "key": "headshot",
+          "label": "Headshot URL (optional)",
+          "type": "image",
+          "binding": "template",
+          "enabled": true,
+          "required": false,
+          "help": "Use a square image.",
+          "maxLength": 0,
+          "targets": [],
+          "defaultValue": "https://placehold.co/160x160/cccccc/666666/png?text=AM",
+          "originalValue": "https://placehold.co/160x160/cccccc/666666/png?text=AM"
+        },
+        {
+          "id": "top_spacing",
+          "key": "top_spacing",
+          "label": "Top spacing",
+          "type": "select",
+          "binding": "template",
+          "enabled": true,
+          "required": false,
+          "maxLength": 0,
+          "defaultValue": "24",
+          "originalValue": "24",
+          "help": "",
+          "targets": [],
+          "options": [
+            {
+              "value": "24",
+              "label": "Default (24 px)"
+            },
+            {
+              "value": "12",
+              "label": "Compact (12 px)"
+            },
+            {
+              "value": "0",
+              "label": "None"
+            }
+          ]
+        },
+        {
+          "id": "bottom_spacing",
+          "key": "bottom_spacing",
+          "label": "Bottom spacing",
+          "type": "select",
+          "binding": "template",
+          "enabled": true,
+          "required": false,
+          "maxLength": 0,
+          "defaultValue": "24",
+          "originalValue": "24",
+          "help": "",
+          "targets": [],
+          "options": [
+            {
+              "value": "24",
+              "label": "Default (24 px)"
+            },
+            {
+              "value": "12",
+              "label": "Compact (12 px)"
+            },
+            {
+              "value": "0",
+              "label": "None"
+            }
+          ]
+        }
+      ],
+      "analysed": true,
+      "reviewed": true,
+      "acknowledged": true,
+      "iconColour": "#ae1022",
+      "iconSymbol": "fonts",
+      "iconAssets": {
+        "icon": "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",
+        "dragIcon": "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"
+      },
+      "blankStart": {},
+      "published": {
+        "id": "esc-newsletter-editorial-signature",
+        "slug": "editorial-signature",
+        "release": "1.0.0",
+        "fields": [
+          {
+            "id": "signatory_name",
+            "key": "signatory_name",
+            "label": "Name",
+            "type": "text",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "help": "",
+            "maxLength": 0,
+            "targets": [],
+            "defaultValue": "Dr Alex Morgan",
+            "originalValue": "Dr Alex Morgan"
+          },
+          {
+            "id": "signatory_role",
+            "key": "signatory_role",
+            "label": "Role or affiliation",
+            "type": "text",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "help": "",
+            "maxLength": 0,
+            "targets": [],
+            "defaultValue": "ESC Council Chairperson",
+            "originalValue": "ESC Council Chairperson"
+          },
+          {
+            "id": "headshot",
+            "key": "headshot",
+            "label": "Headshot URL (optional)",
+            "type": "image",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "help": "Use a square image.",
+            "maxLength": 0,
+            "targets": [],
+            "defaultValue": "https://placehold.co/160x160/cccccc/666666/png?text=AM",
+            "originalValue": "https://placehold.co/160x160/cccccc/666666/png?text=AM"
+          },
+          {
+            "id": "top_spacing",
+            "key": "top_spacing",
+            "label": "Top spacing",
+            "type": "select",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "maxLength": 0,
+            "defaultValue": "24",
+            "originalValue": "24",
+            "help": "",
+            "targets": [],
+            "options": [
+              {
+                "value": "24",
+                "label": "Default (24 px)"
+              },
+              {
+                "value": "12",
+                "label": "Compact (12 px)"
+              },
+              {
+                "value": "0",
+                "label": "None"
+              }
+            ]
+          },
+          {
+            "id": "bottom_spacing",
+            "key": "bottom_spacing",
+            "label": "Bottom spacing",
+            "type": "select",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "maxLength": 0,
+            "defaultValue": "24",
+            "originalValue": "24",
+            "help": "",
+            "targets": [],
+            "options": [
+              {
+                "value": "24",
+                "label": "Default (24 px)"
+              },
+              {
+                "value": "12",
+                "label": "Compact (12 px)"
+              },
+              {
+                "value": "0",
+                "label": "None"
+              }
+            ]
+          }
+        ]
+      },
+      "exportedDefinition": {
+        "id": "esc-newsletter-editorial-signature",
+        "name": "Editorial Signature",
+        "slug": "editorial-signature",
+        "release": "1.0.0",
+        "source": "<!-- START .esc-editorial-signature -->\n{% if signatory_name or signatory_role %}\n<table align=\"center\" bgcolor=\"#ffffff\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"content-outer esc-editorial-signature\" role=\"presentation\" style=\"background-color: #ffffff; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 620px;\" width=\"620\">\n  <tr>\n    <td class=\"side\" style=\"width: 20px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"20\">&nbsp;</td>\n    <td class=\"content-inner\" valign=\"top\" style=\"width: 580px;\" width=\"580\">\n      {% if top_spacing != '0' %}<div style=\"line-height:{{ top_spacing }}px;height:{{ top_spacing }}px;font-size:{{ top_spacing }}px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"sect\" role=\"presentation\" style=\"width: 100%; table-layout: fixed; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;\" width=\"100%\">\n        <tr>\n          {% if headshot %}\n          <td style=\"width: 80px;\" width=\"80\" valign=\"top\"><img alt=\"\" border=\"0\" src=\"{{ headshot }}\" style=\"border: 0; display: block; height: 80px !important; width: 80px !important; object-fit: cover;\" width=\"80\" height=\"80\"></td>\n          <td aria-hidden=\"true\" style=\"width: 16px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"16\">&nbsp;</td>\n          {% endif %}\n          <td align=\"left\" valign=\"top\" style=\"text-align: left;\">\n            {% if signatory_name %}\n            <p class=\"esc-signatory-name dark-invert\" style=\"color: #1a1a1a; font-family: 'mulish-variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; font-size: 16px; font-weight: 700; line-height: 24px; margin: 0; mso-line-height-rule: exactly; word-wrap: break-word; overflow-wrap: anywhere;\">{{ signatory_name }}</p>\n            {% if signatory_role %}<div style=\"line-height:4px;height:4px;font-size:4px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n            {% endif %}\n            {% if signatory_role %}\n            <p class=\"esc-signatory-role dark-body\" style=\"color: #333333; font-family: 'mulish-variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; font-size: 13px; line-height: 20px; margin: 0; mso-line-height-rule: exactly; word-wrap: break-word; overflow-wrap: anywhere;\">{{ signatory_role }}</p>\n            {% endif %}\n          </td>\n        </tr>\n      </table>\n      {% if bottom_spacing != '0' %}<div style=\"line-height:{{ bottom_spacing }}px;height:{{ bottom_spacing }}px;font-size:{{ bottom_spacing }}px;mso-line-height-rule:exactly\">&#8202;</div>{% endif %}\n    </td>\n    <td class=\"side\" style=\"width: 20px; font-size: 4px; line-height: 4px; mso-line-height-rule: exactly;\" width=\"20\">&nbsp;</td>\n  </tr>\n</table>\n{% endif %}\n<!-- END .esc-editorial-signature -->",
+        "templateMode": true,
+        "blankStart": {},
+        "minifyOutput": true,
+        "contextCss": "",
+        "fields": [
+          {
+            "id": "signatory_name",
+            "key": "signatory_name",
+            "label": "Name",
+            "type": "text",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "help": "",
+            "maxLength": 0,
+            "targets": [],
+            "defaultValue": "Dr Alex Morgan",
+            "originalValue": "Dr Alex Morgan"
+          },
+          {
+            "id": "signatory_role",
+            "key": "signatory_role",
+            "label": "Role or affiliation",
+            "type": "text",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "help": "",
+            "maxLength": 0,
+            "targets": [],
+            "defaultValue": "ESC Council Chairperson",
+            "originalValue": "ESC Council Chairperson"
+          },
+          {
+            "id": "headshot",
+            "key": "headshot",
+            "label": "Headshot URL (optional)",
+            "type": "image",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "help": "Use a square image.",
+            "maxLength": 0,
+            "targets": [],
+            "defaultValue": "https://placehold.co/160x160/cccccc/666666/png?text=AM",
+            "originalValue": "https://placehold.co/160x160/cccccc/666666/png?text=AM"
+          },
+          {
+            "id": "top_spacing",
+            "key": "top_spacing",
+            "label": "Top spacing",
+            "type": "select",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "maxLength": 0,
+            "defaultValue": "24",
+            "originalValue": "24",
+            "help": "",
+            "targets": [],
+            "options": [
+              {
+                "value": "24",
+                "label": "Default (24 px)"
+              },
+              {
+                "value": "12",
+                "label": "Compact (12 px)"
+              },
+              {
+                "value": "0",
+                "label": "None"
+              }
+            ]
+          },
+          {
+            "id": "bottom_spacing",
+            "key": "bottom_spacing",
+            "label": "Bottom spacing",
+            "type": "select",
+            "binding": "template",
+            "enabled": true,
+            "required": false,
+            "maxLength": 0,
+            "defaultValue": "24",
+            "originalValue": "24",
+            "help": "",
+            "targets": [],
+            "options": [
+              {
+                "value": "24",
+                "label": "Default (24 px)"
+              },
+              {
+                "value": "12",
+                "label": "Compact (12 px)"
+              },
+              {
+                "value": "0",
+                "label": "None"
+              }
+            ]
+          }
+        ],
+        "showEditorHeader": false
+      }
+    },
+    {
       "id": "b1f4d6a2-8c3e-4f7a-9d2b-6e1a4c8f5d93",
       "name": "Social Block",
       "slug": "social-block",

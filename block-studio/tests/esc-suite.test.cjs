@@ -115,7 +115,13 @@ const labelled = (container, text) => {
 test('ESC landscape defaults use the supplied placeholder without changing optional image behaviour', async () => {
   const { BlockCore: C, dom } = await environment();
   try {
-    const excluded = new Set(['journal-section', 'signature', 'speaker-grid', 'sponsor']);
+    const excluded = new Set([
+      'journal-section',
+      'signature',
+      'editorial-signature',
+      'speaker-grid',
+      'sponsor',
+    ]);
     let defaults = 0;
     for (const p of projects)
       for (const m of p.modules) {
@@ -735,6 +741,49 @@ test('Newsletter text and section headings can centre and omit unused internal s
       assert.equal(output.querySelector('.section-label'), null);
       assert.equal(output.querySelector('h2').previousElementSibling, null);
     }
+  } finally {
+    await dom.happyDOM.close();
+  }
+});
+test('Editorial Signature renders the entered name and long role with an optional headshot', async () => {
+  const { BlockCore: C, dom } = await environment();
+  const { exportedDefinition: definition } = projects[0].modules.find(
+    (module) => module.slug === 'editorial-signature',
+  );
+  try {
+    const name = 'Eva Gerdts';
+    const role = 'ESC Council on Hypertension Chairperson 2026–2028';
+    const blank = Object.fromEntries(
+      definition.fields.map((field) => [field.id, C.starterField(field, definition.blankStart)]),
+    );
+    const headshot = 'https://example.org/headshot.png';
+    assert.equal(C.renderDraft(definition, blank).html, '');
+    assert.equal(C.renderDraft(definition, { ...blank, headshot }).html, '');
+
+    const output = dom.document.createElement('div');
+    const signatory = { ...blank, signatory_name: name, signatory_role: role };
+    output.innerHTML = C.renderDraft(definition, { ...signatory, headshot }).html;
+    const picture = output.querySelector('img');
+    assert.equal(picture.getAttribute('src'), headshot);
+    assert.equal(picture.getAttribute('alt'), '');
+    assert.equal(picture.getAttribute('width'), '80');
+    assert.equal(picture.getAttribute('height'), '80');
+    const signatureName = output.querySelector('.esc-signatory-name');
+    const signatureRole = output.querySelector('.esc-signatory-role');
+    assert.equal(signatureName.textContent, name);
+    assert.equal(signatureRole.textContent, role);
+    assert.equal(signatureName.style.fontSize, '16px');
+    assert.equal(signatureName.style.lineHeight, '24px');
+    assert.equal(signatureRole.style.fontSize, '13px');
+    assert.equal(signatureRole.style.lineHeight, '20px');
+
+    output.innerHTML = C.renderDraft(definition, signatory).html;
+    assert.equal(output.querySelector('img'), null);
+    assert.equal(output.querySelector('.sect tr').children.length, 1);
+    assert.equal(output.querySelector('a'), null);
+    output.innerHTML = C.renderDraft(definition, { ...signatory, signatory_role: '' }).html;
+    assert.equal(output.querySelector('.esc-signatory-role'), null);
+    assert.equal(output.querySelector('.esc-signatory-name').nextElementSibling, null);
   } finally {
     await dom.happyDOM.close();
   }
@@ -1709,7 +1758,7 @@ test('ESC Newsletter and Congress modules retain their exported definition and s
   try {
     assert.equal(
       projects.reduce((n, p) => n + p.modules.length, 0),
-      44,
+      45,
     );
     for (const p of projects) {
       C.assertProject(p);
@@ -1941,7 +1990,7 @@ test('standalone UI boots with the ESC content and settings templates and previe
     assert.equal(d.getElementById('step-map').hidden, false);
     assert.equal(
       saved.projects.reduce((n, p) => n + p.modules.length, 0),
-      50,
+      51,
     );
     d.getElementById('task-export').click();
     assert.equal(d.getElementById('icon-symbol').value, '__supplied');
